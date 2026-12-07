@@ -197,12 +197,12 @@ NUTS: [x]
 </style>
 <div>
   <progress value='12000' class='' max='12000' style='width:300px; height:20px; vertical-align: middle;'></progress>
-  100.00% [12000/12000 00:03&lt;00:00 Sampling 2 chains, 0 divergences]
+  100.00% [12000/12000 00:02&lt;00:00 Sampling 2 chains, 0 divergences]
 </div>
-<pre><code>Sampling 2 chains for 3_000 tune and 3_000 draw iterations (6_000 + 6_000 draws total) took 4 seconds.
+<pre><code>Sampling 2 chains for 3_000 tune and 3_000 draw iterations (6_000 + 6_000 draws total) took 3 seconds.
 
 
-time per effective sample: 1.24174 ms
+time per effective sample: 1.23489 ms
 </code></pre>
 <p>On my laptop with two CPUs, I find that the computational cost per effective sample is a fraction of a millisecond.
 That&rsquo;s how things should be!</p>
@@ -267,15 +267,15 @@ NUTS: [x]
 </style>
 <div>
   <progress value='12000' class='' max='12000' style='width:300px; height:20px; vertical-align: middle;'></progress>
-  100.00% [12000/12000 07:50&lt;00:00 Sampling 2 chains, 0 divergences]
+  100.00% [12000/12000 05:13&lt;00:00 Sampling 2 chains, 0 divergences]
 </div>
-<pre><code>Sampling 2 chains for 3_000 tune and 3_000 draw iterations (6_000 + 6_000 draws total) took 471 seconds.
+<pre><code>Sampling 2 chains for 3_000 tune and 3_000 draw iterations (6_000 + 6_000 draws total) took 314 seconds.
 The chain reached the maximum tree depth. Increase max_treedepth, increase target_accept or reparameterize.
 The chain reached the maximum tree depth. Increase max_treedepth, increase target_accept or reparameterize.
 The number of effective samples is smaller than 10% for some parameters.
 
 
-time per effective sample: 806.58923 ms
+time per effective sample: 548.35590 ms
 </code></pre>
 <p>Yes, the units here are the same and the computational efficiency is orders of magnitude worse than the isotropic case.
 The standard recommendation would be to re-parameterize (we can see that that&rsquo;s what PyMC3 is telling us to do here too), but I&rsquo;m not really clever or patient enough to do that in every case.
@@ -389,7 +389,7 @@ NUTS: [x]
   <progress value='54' class='' max='54' style='width:300px; height:20px; vertical-align: middle;'></progress>
   100.00% [54/54 00:00&lt;00:00 Sampling 2 chains, 0 divergences]
 </div>
-<pre><code>Sampling 2 chains for 25 tune and 2 draw iterations (50 + 4 draws total) took 1 seconds.
+<pre><code>Sampling 2 chains for 25 tune and 2 draw iterations (50 + 4 draws total) took 0 seconds.
 The chain reached the maximum tree depth. Increase max_treedepth, increase target_accept or reparameterize.
 The chain reached the maximum tree depth. Increase max_treedepth, increase target_accept or reparameterize.
 Only 2 samples in chain.
@@ -558,7 +558,7 @@ NUTS: [x]
 </style>
 <div>
   <progress value='2654' class='' max='2654' style='width:300px; height:20px; vertical-align: middle;'></progress>
-  100.00% [2654/2654 00:01&lt;00:00 Sampling 2 chains, 0 divergences]
+  100.00% [2654/2654 00:00&lt;00:00 Sampling 2 chains, 0 divergences]
 </div>
 <pre><code>Sampling 2 chains for 1_325 tune and 2 draw iterations (2_650 + 4 draws total) took 1 seconds.
 Multiprocess sampling (2 chains in 2 jobs)
@@ -583,10 +583,10 @@ NUTS: [x]
   <progress value='11000' class='' max='11000' style='width:300px; height:20px; vertical-align: middle;'></progress>
   100.00% [11000/11000 00:03&lt;00:00 Sampling 2 chains, 0 divergences]
 </div>
-<pre><code>Sampling 2 chains for 500 tune and 5_000 draw iterations (1_000 + 10_000 draws total) took 4 seconds.
+<pre><code>Sampling 2 chains for 500 tune and 5_000 draw iterations (1_000 + 10_000 draws total) took 3 seconds.
 
 
-time per effective sample: 0.32626 ms
+time per effective sample: 0.26834 ms
 </code></pre>
 <p>The computational efficiency of this method is similar to PyMC3&rsquo;s default performance on an isotropic Gaussian (within a factor of a few) and corresponds to an improvement of more than <em>three orders of magnitude</em> over the default PyMC3 performance on a correlated Gaussian.</p>
 <p>While I&rsquo;ve found that this procedure can substantially improve the sampling efficiency in many real world scenarios (especially during exploratory phases of a project), you shouldn&rsquo;t forget about reparameterization because that can provide even better performance and help identify problems with your model specification.
